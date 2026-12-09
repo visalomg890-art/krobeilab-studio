@@ -1,3 +1,7 @@
+# KrobeiLab Studio v5.4 — Neon Welcome Edition
+
+Updated the welcome/start screen with a modern neon UI while keeping all previous tools.
+
 # KrobeiLab Studio v4.9 — Hybrid AI Creative Pro
 
 ## Windows quick start / ចាប់ផ្តើមងាយៗ
@@ -89,7 +93,7 @@ Replace index.html AND server.py on GitHub, then deploy. Quick mode defaults to 
 Replace index.html and server.py together. Auto uses configured Gemini primary then GEMINI_BACKUP_MODEL, then Cloudflare text if configured and separately consented. Gemini mode tries only Gemini models; Cloudflare mode requires Cloudflare text consent. The optional Free Template fallback creates placeholders, never claims to be generated AI text. Tests make actual small API calls and consume quota; the image test creates a small test visual, not a slide. Existing Auto Images and manual image upload remain. If image generation fails, generated slides and completed images remain exportable. Cloudflare text and images share MAX_CF_REQUESTS_PER_DAY. Model and total Gemini rolling request limits are in memory, reset on restart, and do not guarantee provider billing limits. Keep free plan and cloud flags off until ready. No fal.ai paid fallback. Set GEMINI_BACKUP_MODEL=gemini-3.8-flash; GEMINI_MODEL=gemini-3.5-flash-lite (or models available in your project). Cloudflare uses @cf/meta/llama-3.3-70b-instruct-fp8-fast; Khmer quality may vary. Keep API keys server-side. Never reuse an exposed key. Mock tests only; actual provider credentials and deployment not tested.
 
 
-## v5.3 Khmer Element & Vector Library
+## v5.4 Khmer Element & Vector Library
 - New ASSET LAB with 83 built-in original Khmer-inspired SVG designs (decorative interpretations, not verified historical replicas). Search Khmer/English; filter by category; save favorites; recolor built-in vectors; export SVG and transparent PNG (1024/2048/4096 px long edge); ZIP export of visible results.
 - My Library imports SVG (safe basic shapes only), PNG, JPG and WEBP. IndexedDB stores personal assets on this browser/origin; favorites use localStorage. No server or account sync. Limit 200 assets, approximately 80 MB total, 10 MB per file (SVG 1 MB). Browser quota may be smaller. Backup ZIP contains asset files; re-import them after extracting, favorites are not included. Imported artwork retains its original color.
 - No API key needed. Built-in elements are embedded in index.html; only replace index.html on GitHub if currently running v5.2. Server is unchanged.

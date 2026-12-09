@@ -1,4 +1,4 @@
-# KrobeiLab Studio v4.3 — Free Access Edition
+# KrobeiLab Studio v4.9 — Hybrid AI Creative Pro
 
 ## Windows quick start / ចាប់ផ្តើមងាយៗ
 1. Extract the ZIP. Install Python 3.9+ and FFmpeg (for video dubbing).
@@ -33,3 +33,50 @@ The new VOICE LAB → AI Video Voice Translator uses Azure resources, `ENABLE_GU
 4. Choose replacement of all original audio, or a mix with the original audio at 12% volume (includes original speech; not vocal separation). Export MP4 and preview/download the result. The output is H.264/AAC at 30 fps; dimensions are rounded down to even numbers. Audio begins at the start of the clip, is accelerated if necessary (up to 2×), and padded with silence if shorter. Long translations may need editing. No time-aligned speaker dubbing, lip sync, voice cloning or automatic subtitles.
 
 Video is sent to the hosting server for extraction and again for export. Audio and text go to Azure for AI processing. FFmpeg work files are held in a temporary directory and removed after each operation; the app does not store the video in a cloud database. Provider data handling follows Azure terms. Preview depends on browser codec support. Azure calls can incur charges. FFmpeg extraction and both audio mix modes were tested on a synthetic short MP4; actual Azure credentials and live cloud deployment are not included.
+
+## ID Photo
+Local browser crop and adjustable vector suit overlays, custom transparent PNG, JPG/PNG DPI metadata. No AI required.
+
+
+## v4.5 School uniforms
+Five editable vector overlays in ID Photo: child boy, child girl, teenage boy, teenage girl, teenage shirt and tie. Default white, adjustable color, scale and placement. No cloud API is used; not photorealistic AI clothing replacement. Existing custom transparent PNG option remains available.
+
+## v4.6 Uniform AI
+Upload index.html AND server.py. Set FAL_KEY, ENABLE_GUEST_UNIFORM=1 and public HTTPS SITE_ORIGIN. Disabled by default; 3 submissions/hour per process. Provider charges apply. Images sent to fal.ai with consent. Model integration not live tested.
+
+## v4.7 Tool Search
+Bilingual local tool search, live matches, aliases and Ctrl+K shortcut. Search AI Uniform and API Status as well as main tools. No backend changes; replace index.html on GitHub and deploy latest commit.
+
+## v4.8 Hybrid AI Creative Pro
+Update BOTH index.html and server.py in the root of the GitHub repository, then deploy the latest commit in Render. Dockerfile unchanged. SITE_ORIGIN must be your actual HTTPS website origin, BIND_HOST=0.0.0.0. Retains v4.7 tools and search.
+
+### Browser tools (no paid API key)
+- Khmer OCR: Tesseract.js v5, khm/eng models, editable output. CDN/model download required; images processed locally. Review spelling.
+- Auto ID Photo Sheet: A4 300/600 DPI PNG with pHYs metadata, center-crop to chosen size; 5 mm page margins, configurable gap and quantity. Import cropped file or current ID Photo preview. Print at actual size.
+- QR and barcode: QR with four-module quiet zone; CODE128 printable ASCII and EAN13 with 12/13 digits. Download PNG; test scanning before use. Libraries loaded from CDN.
+
+### Cloudflare (optional text to image)
+Create a Workers AI account and an account-scoped API token with Workers AI access at https://dash.cloudflare.com/. Set CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, ENABLE_GUEST_CLOUDFLARE=1. Uses @cf/black-forest-labs/flux-1-schnell with 4 steps. Free quota only if your account and model are eligible. No paid fallback; default 10 submissions per rolling day, shared across all visitors. The app does not enforce Cloudflare neuron or dollar caps. Check your provider plan and disable billing if you require zero charges.
+
+### Gemini (optional Khmer prompt enhancement)
+Create an API key at https://aistudio.google.com/apikey, set GEMINI_API_KEY, ENABLE_GUEST_GEMINI=1, GEMINI_MODEL to a model ID available to your project (default gemini-3.5-flash-lite). Uses generateContent. Check free tier eligibility first. Default 20 requests/day. The local prompt builder still works without a key.
+
+### fal.ai image tools (paid credits)
+Set FAL_KEY and ENABLE_GUEST_IMAGE=1 to enable: FLUX dev text-to-image; FLUX Kontext Max multi-image clothing replacement and product photo editing; FLUX Fill for manually brushed text removal, masked generative fill and padded-canvas outpainting; Qwen Image Layered for four generated image layers (PNG). Result links open provider-hosted images, not an editable PSD. No guaranteed identity, label or typography preservation. Uploads are downscaled to fit request limits (up to 1200 px longest side; expand inputs up to 850 px before padding). Text removal is brush-based, not automatic OCR detection. Cloud results may require additional resizing for print.
+
+### Safety and costs
+All new cloud services OFF by default. Existing service flags remain independent. Keys only in server environment, never in GitHub or browser. Each new cloud call requires consent, an anonymous signed guest cookie, same-origin POST, bounded request size, and a process-wide rolling-day request limit; status polling also has an hourly cap. Limits reset on restart, are not provider quotas, and cannot guarantee no charges. Use provider budget controls and avoid exposing paid endpoints publicly unless accepting abuse/cost risk. Cloudflare/Gemini free usage is conditional; this package includes no real credentials and does not provision cloud accounts. Cloud results/inputs are subject to provider privacy policies. No automatic fallback to paid providers. Provider status is configuration presence only, not live credential validation. Existing Windows launcher supports older provider configuration; new provider settings are configured through environment variables. Live credentials, external models/CDNs and production deployment are not tested by packaging.
+
+References: https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/ ; https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://ai.google.dev/gemini-api/docs/pricing ; https://fal.ai/models/fal-ai/flux-pro/v1/fill/api ; https://fal.ai/models/fal-ai/flux-pro/kontext/max/multi/api ; https://fal.ai/models/fal-ai/qwen-image-layered/api
+
+
+## v4.9 — AI Slide Generator / Presentation Lab
+Update BOTH `index.html` and `server.py` in GitHub, then redeploy on Render. All v4.8 tools and the existing Gemini configuration remain. Search for `slide`, `PowerPoint` or `ស្លាយ`. Choose a topic, Khmer/English, 4/6/8/10/12 slides, audience and one of four themes. Gemini mode requires consent and a configured Gemini API (`GEMINI_API_KEY`, `ENABLE_GUEST_GEMINI=1`, optional `GEMINI_MODEL` matching a model available to your project). The existing shared `MAX_GEMINI_REQUESTS_PER_DAY` limit applies to prompt and slide generation combined. Use the provider free tier if eligible; no paid fallback is configured and provider charges are possible. Limits are in-memory and reset on restart. The topic is sent to Gemini; review all generated content for accuracy.
+
+Free Template creates an editable outline with explicit placeholders, NOT AI-generated factual content. It requires no key. Both modes support editable slide titles/bullets, preview and export to editable widescreen PPTX or plain text. PowerPoint export loads pinned PptxGenJS 4.0.0 from jsDelivr; internet access is required for the library. Khmer slides use Kantumruy Pro; install this font on the destination computer to match the layout (not embedded). Text and shapes are editable; no generated photos, citations, or animations are included.
+
+Validation: Python and JavaScript syntax checks passed; mock Gemini JSON validation and static Chromium search, six-slide local template, editable title and PowerPoint export passed using a local copy of the pinned browser library. Live Gemini, live CDN and hosted deployment were not tested.
+
+## v5.0 — Scan Text & Presentation Images
+Upgrade from v4.9; includes all prior tools. The existing Khmer OCR tool is upgraded (search: Scan Text, OCR, Word, PDF). Accepts images and PDFs, 30 MB per file, up to 20 pages/images per run. PDF text is extracted where present; force OCR mode renders every page. Tesseract.js recognizes Khmer/English locally; PDF.js and OCR libraries/models download from public CDNs. No document content is uploaded by this tool. Review mixed-language OCR and reading order, especially tables and handwriting. Export editable UTF-8 TXT or DOCX, or use Print / Save as PDF in the browser. DOCX is text-only, not a recreation of original formatting; install Kantumruy Pro. Word export downloads JSZip from CDN.
+Presentation: optional Cloudflare-generated illustrations per slide or all slides, with explicit consent; one image request per slide, subject to shared daily quota. Manual image upload works without API. Preview and PowerPoint include images. No automatic paid fallback. Existing server.py from v4.9 is unchanged; Gemini and Cloudflare credentials are optional and must remain in Render environment. Deploy both index.html and server.py if upgrading from before v4.9. Browser OCR and live providers not tested in this environment.
